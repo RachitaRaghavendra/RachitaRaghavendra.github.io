@@ -125,11 +125,11 @@ section.s{padding:clamp(56px,8vw,110px) 0}
 </div></section>
 
 <style>
-.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.sk div{background:var(--w);border-radius:24px;box-shadow:var(--sh);padding:24px}
-.sk h3{font-size:22px;margin-bottom:14px}
-@media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.sk{grid-template-columns:1fr}}
+.sk{display:grid;gap:16px}
+.sk>div{background:var(--w);border-radius:24px;box-shadow:var(--sh);padding:22px 28px;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:start}
+.sk h3{font-size:21px;margin:4px 0 0}
+.sk .chips span{font-size:15px;padding:5px 14px}
+@media(max-width:700px){.sk>div{grid-template-columns:1fr;gap:10px}}
 .certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
 .certs div{display:flex;gap:16px;align-items:center;background:var(--w);border-radius:16px;box-shadow:var(--sh);padding:18px 20px}
 .certs i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--y);display:grid;place-items:center;font:700 15px Roboto,sans-serif;font-style:normal}
@@ -219,10 +219,11 @@ F.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
 draw();
 
 const S=[
- ['Modeling',['Python','scikit-learn','XGBoost','Forecasting','A/B testing']],
- ['BI & reporting',['Tableau','Power BI','Looker','Excel','KPI design']],
- ['Data engineering',['SQL','Snowflake','dbt','Spark','Airflow']],
- ['Cloud',['AWS SageMaker','Glue','Athena','Azure Databricks','BigQuery']]
+ ['Programming languages',['Python','R','SQL / T-SQL']],
+ ['Tools & frameworks',['NumPy','SciPy','scikit-learn','Pandas','Seaborn','Matplotlib','Tableau','Power BI','Alteryx','OpenAI','Advanced Excel (VBA, VLOOKUP, Pivot Tables)','Snowflake','Git','Databricks','Jira','dbt','BigQuery','Looker']],
+ ['Competencies',['Data Pre-Processing','Data Visualization','Data Analytics & Interpretation','Machine Learning','Project Management','ETL/ELT','Feature Engineering','Statistical Modeling','Data Governance','Statistical Analysis','Data Quality','Database Management','A/B Testing']],
+ ['Cloud platforms',['Microsoft Azure','AWS','Google Cloud Platform (GCP)']],
+ ['Functional',['Data Science & Predictive Modeling','Business Intelligence & Data Visualization','Business Analysis & Requirements Gathering','Statistical Analysis & Hypothesis Testing','Machine Learning & Forecasting','SQL & Data Management','ETL/ELT Pipeline Development','KPI Development & Performance Reporting']]
 ];
 document.getElementById('sk').innerHTML=S.map(([h,l])=>`<div><h3>${h}</h3><div class="chips">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 
